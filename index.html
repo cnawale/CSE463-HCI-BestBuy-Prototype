@@ -554,7 +554,7 @@ return `${steps(2)}${top}<h1>Review your order</h1>
 <div>${H("fulfil",`<b>${fulfilText(c)}</b><br>${whenText(c)}`)}</div>
 <div class="small muted">${c.fulfil==="pickup"?"Pickup person: "+S.contact.name+" · bring a photo ID":"Ship to: "+S.contact.name+", Tempe, AZ 85282"}</div></div>
 <div class="sect"><div class="sect-h"><h3>Contact &amp; payment</h3>${lock?"":`<button class="btn-l" onclick="go('S5')">Edit</button>`}</div>
-<div class="small"><b>${S.contact.name}</b> · ${S.contact.email} · ${S.contact.phone}<br>Test card •••• 4242 (fictional)</div></div>
+<div class="small"><b>${S.contact.name}</b> · ${S.contact.email} · ${S.contact.phone}<br>Test card •••• 4242</div></div>
 </div>
 <div>${orderSummary(c,`
 <button class="btn btn-p" style="width:100%;margin-top:12px" ${lock?"disabled":""} onclick="placeOrder()">Place order · ${$(t.total)}</button>
