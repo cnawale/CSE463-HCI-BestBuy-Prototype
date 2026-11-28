@@ -524,7 +524,7 @@ ${Object.keys(e).length?`<div class="banner err">Please fix the highlighted fiel
 <h2>Who’s ${S.cart.fulfil==="pickup"?"picking up":"receiving"} the order</h2>
 ${f("name","Full name",c.name)}${f("email","Email (for receipt and updates)",c.email,"email")}${f("phone","Mobile phone (we’ll text when it’s ready)",c.phone,"tel")}
 <h2 style="margin-top:8px">Payment</h2>
-<button class="ropt" role="radio" aria-checked="true"><span class="radio"></span><span><b>Sample Card •••• 4242</b><span class="small">Exp 12/29 · John Doe</span></span></button>
+<button class="ropt" role="radio" aria-checked="true"><span class="radio"></span><span><b>Test Card •••• 4242</b><span class="small">Exp 12/29 · John Doe</span></span></button>
 <div class="actions"><button class="btn btn-p" onclick="toReview()">Continue to review</button><button class="btn-l" onclick="go('S3')">Back to cart</button></div>
 </div>
 <div>${orderSummary(S.cart)}<div class="card small" style="margin-top:12px"><b>${p.short}</b> · ${S.cart.color}<br>${fulfilText(S.cart)}<br>${whenText(S.cart)}</div></div></div>`;
