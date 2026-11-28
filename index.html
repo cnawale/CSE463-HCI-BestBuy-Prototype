@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Buy Redesign Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<script> document.documentElement.setAttribute("data-theme", "dark"); </script>
+<style>
+:root,:root[data-theme="dark"]{
+color-scheme:dark;
+--bg:#121212; --card:#1c1c1f; --card2:#232327; --img:#2b2b30; --line:#3a3a42; --line2:#74747e;
+--ink:#f3f1ee; --muted:#a9a5a0;
+--brand:#ff8a1f; --brand-ink:#1a0f04; --brand-text:#ffa149; --brand2:#3a2412; --brand-line:#6b3d14;
+--header:#18181b; --header-ink:#f3f1ee; --header-line:#ff8a1f; --bar:#0a0a0a; --bar-ink:#d8d4cf;
+--input:#141416; --input-line:#7a7a84; --disabled-bg:#3a3a40; --disabled-ink:#8c8c94;
+--on-ok:#08210f; --ok:#4cc27a; --okbg:#12301f; --okink:#a9ebc2; --okline:#245c3b;
+--warn:#ffb547; --warnbg:#33260f; --warnink:#ffd99a;
+--err:#ff6b5e; --errbg:#3a1714; --errink:#ffc2bb; --errline:#6e2a24;
+--hl:#5a4300; --hl-ink:#ffe48a; --img-bg:radial-gradient(circle at 50% 55%,#5a5a62 0%,#3a3a40 45%,#2b2b30 80%); --star:#ffb547; --track:#3c3c43;
+--focus:#ffb066; --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+:root[data-theme="light"]{
+color-scheme:light;
+--bg:#f5f5f5; --card:#ffffff; --card2:#fff8f2; --img:#f2f2f2; --line:#e2e2e2; --line2:#8a8a8a;
+--ink:#1c1c1c; --muted:#616161;
+--brand:#e85d04; --brand-ink:#ffffff; --brand-text:#bf4800; --brand2:#fff1e6; --brand-line:#fdc9a3;
+--header:#e85d04; --header-ink:#ffffff; --header-line:#f5f5f5; --bar:#222222; --bar-ink:#f2f2f2;
+--input:#ffffff; --input-line:#8a8a8a; --disabled-bg:#e2e2e2; --disabled-ink:#6e6e6e;
+--on-ok:#ffffff; --ok:#1d7a46; --okbg:#e7f5ec; --okink:#0f4d2b; --okline:#b6e0c4;
+--warn:#a15c00; --warnbg:#fff4e0; --warnink:#5c3a00;
+--err:#b42318; --errbg:#fdecea; --errink:#7a1a12; --errline:#f3b8b2;
+--img-bg:var(--img); --hl:#fff1a8; --hl-ink:#3d2f00; --star:#e85d04; --track:#d6d6d6;
+--focus:#e85d04; --shadow:0 1px 2px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.5;transition:background-color .2s,color .2s}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--brand-text)}
+input[type=checkbox]{accent-color:var(--brand);width:15px;height:15px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main:focus{outline:none}
+.proto-bar{background:var(--bar);color:var(--bar-ink);font-size:14px;padding:7px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:50}
+.proto-bar .sp{flex:1}
+.proto-bar button{background:transparent;color:var(--bar-ink);border:1px solid #ffffff40;border-radius:6px;padding:4px 12px;font-size:14px;font-weight:700}
+.proto-bar button:hover{border-color:var(--brand);color:#fff}
+.proto-bar label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.theme-btn{display:inline-flex;align-items:center;gap:6px}
+header{background:var(--header);color:var(--header-ink);padding:12px 32px;display:flex;align-items:center;justify-content:space-between;gap:40px;border-bottom:3px solid var(--header-line)}
+.logo{flex:none;cursor:pointer;display:inline-flex;flex-direction:column;justify-content:center;margin-right:8px;color:var(--header-ink);font-family:"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:22px;line-height:.86;letter-spacing:-.5px;text-transform:uppercase}
+.logo .lw{display:flex;align-items:flex-end;white-space:nowrap}
+.logo-tag{width:24px;height:14px;margin-left:3px;margin-bottom:1px;flex:none}
+.logo-tag .t{fill:#ffe000}
+.logo-tag .h{fill:var(--header)}
+.search{flex:1;display:flex;max-width:620px}
+.search input{flex:1;border:1px solid var(--input-line);border-right:0;background:var(--input);color:var(--ink);border-radius:8px 0 0 8px;padding:10px 14px;font-size:16px}
+.search button{border:0;background:var(--brand);color:var(--brand-ink);border-radius:0 8px 8px 0;padding:0 18px;font-weight:700}
+:root[data-theme="light"] .search button{background:#222222;color:#fff}
+.hdr-r{display:flex;gap:20px;font-size:15px;align-items:center;white-space:nowrap}
+.hdr-r .loc{margin-right:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.hdr-r .loc svg{flex:none}
+:root:not([data-theme="light"]) .hdr-r .loc svg{color:var(--brand)}
+.cartbtn{background:none;border:2px solid currentColor;color:var(--header-ink);border-radius:8px;padding:6px 14px;font-weight:700;font-size:15px}
+.cartbtn:hover{background:#ffffff1a}
+main{max-width:1180px;margin:0 auto;padding:24px 24px 64px;position:relative}
+.state-tag{background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:14px;padding:3px 12px;border-radius:12px}
+.hide-tags .state-tag{display:none}
+h1{font-size:30px;line-height:1.25;margin:4px 0 16px;font-weight:700}
+h2{font-size:20px;line-height:1.3;margin:0 0 12px;font-weight:700}
+.crumb{font-size:15px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--brand-text);cursor:pointer;text-decoration:underline;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:var(--shadow)}
+.btn{border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:17px;transition:filter .15s,background-color .15s}
+.btn-p{background:var(--brand);color:var(--brand-ink)}
+.btn-p:hover:not(:disabled){filter:brightness(1.08)}
+.btn-p:disabled{background:var(--disabled-bg);color:var(--disabled-ink);cursor:not-allowed}
+.btn-s{background:transparent;color:var(--brand-text);border:2px solid var(--brand);padding:9px 18px}
+.btn-s:hover{background:var(--brand2)}
+.btn-l{background:none;border:0;color:var(--brand-text);text-decoration:underline;padding:0;font-size:15px;font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;gap:24px;align-items:flex-start}
+.row>.grow{padding-top:21px}
+.grow{flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.chip{border:1.5px solid var(--line2);background:var(--card);border-radius:18px;padding:6px 14px;font-size:15px}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand2);color:var(--brand-text);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.pcard{display:flex;flex-direction:column;gap:8px}
+.pcard>.btn{margin-top:auto}
+@supports (grid-template-rows:subgrid){
+.grid{row-gap:0}
+.pcard{display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:8px;margin-bottom:18px}
+.pcard>.btn{margin-top:4px;align-self:end}
+}
+.pimg{background:var(--img-bg,var(--img));border-radius:10px;display:flex;justify-content:center;align-items:center;height:160px}
+.pname{font-weight:700;font-size:16px;line-height:1.35;text-decoration:none}
+.pname:hover{text-decoration:underline}
+.price{font-size:26px;font-weight:700}
+.stars{color:var(--star);font-size:15px;font-weight:700}
+.stars .muted{font-weight:400}
+.avail{font-size:14px;display:flex;flex-direction:column;gap:3px}
+.avail>span{position:relative;padding-left:16px}
+.avail .dot{position:absolute;left:0;top:5px;margin:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.g{background:var(--ok)} .a{background:var(--warn)}
+.swrow{display:flex;gap:5px;align-items:center}
+.pic{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:inherit;overflow:hidden;transition:background-color .15s}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
+.pic.loading img{opacity:0}
+.pic.loaded{background:#ffffff}
+.pic.loaded img{opacity:1;transition:opacity .15s}
+.thumb .pic img{padding:4px}
+.mini{width:14px;height:14px;border-radius:50%;border:1px solid var(--line2)}
+.pdp{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+.hero{background:var(--img-bg,var(--img));border-radius:12px;height:360px;display:flex;align-items:center;justify-content:center}
+.opt-h{font-weight:700;font-size:18px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.opt-h span{font-weight:400;font-size:14px;color:var(--muted);text-align:right}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sw{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.sw:hover{border-color:var(--line2)}
+.sw .c{width:28px;height:28px;border-radius:50%;margin:0 auto 6px;flex:none;border:1px solid var(--line2)}
+.sw[aria-checked=true]{border:2.5px solid var(--brand);background:var(--brand2);padding:9px 5px}
+.sw .st{display:block;margin-top:auto;padding-top:4px;font-size:13px;font-weight:400}
+.st.ok{color:var(--ok)} .st.no{color:var(--warn)}
+.ropt{border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;margin-bottom:8px;background:var(--card);width:100%;text-align:left;font-size:15px}
+.ropt:hover{border-color:var(--line2)}
+.ropt[aria-checked=true]{border:2.5px solid var(--brand);background:var(--brand2);padding:11px 13px}
+.ropt[aria-disabled=true]{border-style:dashed}
+.ropt[aria-disabled=true]>span>b{color:var(--muted)}
+.ropt[aria-disabled=true] .small{color:var(--warn)}
+.ropt .small{color:var(--muted);display:block;margin-top:2px}
+.radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--line2);flex:none;margin-top:1px;position:relative}
+[aria-checked=true]>.radio{border-color:var(--brand)}
+[aria-checked=true]>.radio::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--brand)}
+.ropt>span>b{display:block;font-size:16px}
+.ropt .small b{display:inline;font-size:inherit}
+.sub{margin:6px 0 8px 46px;display:flex;flex-direction:column;gap:6px}
+.inline-note{background:var(--warnbg);color:var(--warnink);border-radius:8px;padding:10px 12px;font-size:14.5px;margin:4px 0 10px 46px}
+.summary{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:20px}
+.summary h3{margin:0 0 10px;font-size:17px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0}
+.kv>span:last-child{font-weight:700;white-space:nowrap}
+.kv.total{font-weight:700;font-size:20px;border-top:1px solid var(--line);margin-top:8px;padding-top:10px}
+.kv.total>span:last-child{color:var(--brand-text)}
+.storepick{border:1px solid var(--line);border-radius:10px;padding:8px;margin:4px 0 8px 46px;background:var(--card2)}
+.storepick button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:8px;border-radius:6px;text-align:left;font-size:14.5px}
+.storepick button:hover{background:var(--brand2)}
+.banner{border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;font-size:15.5px}
+.banner.ok{background:var(--okbg);color:var(--okink);border:1px solid var(--okline)}
+.banner.info{background:var(--brand2);color:var(--ink);border:1px solid var(--brand-line)}
+.banner.err{background:var(--errbg);color:var(--errink);border:1px solid var(--errline)}
+.twocol{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.line{display:flex;gap:16px}
+.thumb{width:110px;height:100px;background:var(--img-bg,var(--img));border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
+.facts{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:15px;margin-top:10px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:700}
+.tag{display:inline-flex;align-items:center;gap:6px}
+.changed{background:var(--hl);color:var(--hl-ink);border-radius:4px;padding:0 4px}
+.actions{display:flex;gap:16px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.editbox{border:2px dashed var(--brand);border-radius:12px;padding:16px;margin-top:14px;background:var(--card2)}
+.steps{display:flex;gap:8px;margin-bottom:18px;font-size:14.5px;flex-wrap:wrap}
+.steps span{padding:6px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+.steps span.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:700}
+.steps span.done{background:var(--okbg);border-color:var(--okline);color:var(--ok);font-weight:700}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.field label{font-size:15px;font-weight:700}
+.field input{border:1.5px solid var(--input-line);background:var(--input);color:var(--ink);border-radius:8px;padding:10px 12px}
+.field input:focus{border-color:var(--brand)}
+.field input[aria-invalid=true]{border-color:var(--err);background:var(--errbg)}
+.ferr{color:var(--err);font-size:14px;font-weight:700}
+.sect{border-bottom:1px solid var(--line);padding:14px 0}
+.sect:first-child{padding-top:0}
+.sect:last-child{border-bottom:0;padding-bottom:0}
+.sect-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sect-h h3{margin:0;font-size:17px}
+.card.locked{background:var(--card2);border-style:dashed;box-shadow:none}
+.alert{border:2px solid var(--err);background:var(--card);border-radius:12px;padding:20px;margin-bottom:18px}
+.alert h2{color:var(--err);display:flex;gap:8px;align-items:center}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.choice{border:1.5px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card2)}
+.choice h4{margin:0;font-size:17px}
+.choice>.btn{margin-top:auto}
+.choice>.swrow{margin-top:auto}
+.keep{font-size:14.5px;background:var(--okbg);color:var(--okink);border-radius:8px;padding:10px 14px;margin-top:12px}
+.spinner{display:flex;align-items:center;gap:12px;padding:16px;background:var(--brand2);border-radius:8px;margin-top:12px;color:var(--brand-text);font-weight:700}
+.spin{width:20px;height:20px;border:3px solid var(--track);border-top-color:var(--brand);border-radius:50%;animation:s 0.8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.confhead{display:flex;gap:16px;align-items:center}
+.bigcheck{width:60px;height:60px;border-radius:50%;background:var(--ok);color:var(--on-ok);font-size:32px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.timeline{display:flex;margin:22px 0 8px}
+.tl{flex:1;text-align:center;font-size:14.5px;position:relative;padding-top:30px;color:var(--muted)}
+.tl::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:var(--track)}
+.tl:first-child::before{left:50%} .tl:last-child::before{right:50%}
+.tl i{position:absolute;top:0;left:50%;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:var(--track);font-style:normal;color:var(--muted);font-size:14px;font-weight:700;line-height:24px}
+.tl.done{color:var(--ok);font-weight:700} .tl.done i{background:var(--ok);color:var(--on-ok)}
+.tl.now{color:var(--brand-text);font-weight:700} .tl.now i{background:var(--brand);color:var(--brand-ink)}
+@media (max-width:820px){
+.sub,.storepick,.inline-note{margin-left:0}
+.row>.grow{padding-top:0}
+header{flex-wrap:wrap;padding:12px 16px;gap:12px}
+.search{order:3;flex-basis:100%;max-width:none}
+.hdr-r{margin-left:auto}
+main{padding:18px 16px 48px}
+.pdp,.twocol{grid-template-columns:1fr}
+.choices{grid-template-columns:1fr}
+.swatches{grid-template-columns:repeat(2,1fr)}
+.row{flex-direction:column}
+.row>[style*="width:300px"]{width:auto!important}
+h1{font-size:25px}
+}
+</style>
+</head>
+<body>
+<div class="proto-bar" role="note">
+<span class="sp"></span>
+<span class="state-tag" id="stateTag">S1</span>
+<label><input type="checkbox" id="tagToggle" checked> Show state IDs</label>
+<button id="resetBtn" type="button">↺ Reset prototype</button>
+</div>
+<header>
+<div class="logo" role="link" tabindex="0" onclick="homeSearch()" onkeydown="if(event.key==='Enter')homeSearch()" aria-label="Best Buy home"><span class="lw">Best</span><span class="lw">Buy<svg class="logo-tag" viewBox="0 0 24 14" aria-hidden="true"><path class="t" d="M5 0H22.5A1.5 1.5 0 0 1 24 1.5V12.5A1.5 1.5 0 0 1 22.5 14H5L0 9.5V4.5Z"/><circle class="h" cx="5" cy="7" r="1.4"/></svg></span></div>
+<form class="search" onsubmit="event.preventDefault();doSearch()"><input aria-label="Search products" id="q" value="noise cancelling headphones"><button>Search</button></form>
+<div class="hdr-r"><span class="loc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tempe, AZ 85282</span><button class="cartbtn" type="button" onclick="openCart()" id="cartCount">Cart (0)</button><button id="themeBtn" type="button" class="cartbtn theme-btn" aria-pressed="false">☀ Light mode</button></div>
+</header>
+<main id="app" tabindex="-1"></main>
+<script>
+const COLORS={"Midnight Blue":"#1f2a44","Silver":"#c9ccd1","Smoky Pink":"#d8a7a7","Moonlight Grey":"#c2c5cc","Cypress Green":"#5c6b55","Blue":"#2f6fd6","White":"#f6f6f6","Black":"#000000","Red":"#ff2c2c","Purple":"#dfc5fe"};
+const PRODUCTS=[
+{id:"sony",name:"Sony WH-1000XM5 Wireless Noise Cancelling Headphones",short:"Sony WH-1000XM5",price:269.99,rating:4.7,reviews:2140,battery:"30 hr battery",anc:"Adaptive noise cancelling",weight:"250 g",colors:["Black","Midnight Blue","Silver","Smoky Pink"],plan:49.99},
+{id:"bose",name:"Bose QuietComfort Wireless Noise Cancelling Headphones",short:"Bose QuietComfort",price:249.00,rating:4.6,reviews:1385,battery:"24 hr battery",anc:"Adjustable noise cancelling",weight:"240 g",colors:["Black","Moonlight Grey","Cypress Green"],plan:34.99},
+{id:"jbl",name:"JBL Tune 770NC Wireless Noise Cancelling Headphones",short:"JBL Tune 770NC",price:99.99,rating:4.4,reviews:612,battery:"70 hr battery",anc:"Basic noise cancelling",weight:"232 g",colors:["Black","Blue","White"],plan:14.99},
+{id:"apple",name:"Apple AirPods Max Wireless Headphones",short:"Apple AirPods Max",price:549.99,rating:4.6,reviews:980,battery:"20 hr battery",anc:"Active noise cancelling",weight:"385 g",colors:["Black","Purple","Red"],plan:59.99}
+];
+const STORES={
+tempe:{name:"Tempe Marketplace",dist:"2.1 mi",ready:"Ready today by 6 pm",rate:0.081},
+mesa:{name:"Mesa Riverview",dist:"5.6 mi",ready:"Ready tomorrow (Thu) by noon",rate:0.083},
+chandler:{name:"Chandler Fashion Center",dist:"8.4 mi",ready:"Ready today by 7 pm",rate:0.078}
+};
+const STORE_ORDER=["tempe","mesa","chandler"];
+const SHIP={standard:{label:"Standard shipping",when:"Arrives Mon, Dec 7",cost:0},expedited:{label:"Expedited shipping",when:"Arrives Fri, Dec 4",cost:19.99}};
+const SHIP_RATE=0.081;
+function freshStock(){return{
+sony:{tempe:["Black","Midnight Blue","Silver"],mesa:["Black"],chandler:["Black","Midnight Blue","Silver","Smoky Pink"]},
+bose:{tempe:["Black","Moonlight Grey"],mesa:["Black","Cypress Green"],chandler:["Black","Moonlight Grey","Cypress Green"]},
+jbl:{tempe:["Black","Blue","White"],mesa:["Black","Blue","White"],chandler:["Black","Blue","White"]},
+apple:{tempe:["Black","Purple"],mesa:["Purple"],chandler:["Black","Purple","Red"]}};}
+let S;
+const DEFAULT_Q="noise cancelling headphones";
+function reset(){
+const qi=document.getElementById("q"); if(qi) qi.value=DEFAULT_Q;
+S={state:"S1",query:DEFAULT_Q,filters:{under300:false,pickupToday:false},stock:freshStock(),backorder:{},
+pdp:null,cart:null,edit:null,storeOpen:false,
+contact:{name:"John Doe",email:"john.doe@example.com",phone:"(480) 555-0142"},errors:{},
+recoveryDone:false,recovery:null,notice:null,checking:false,order:null};
+go("S1");
+}
+const P=id=>PRODUCTS.find(p=>p.id===id);
+const CAT_WORDS=["headphone","headphones","headset","earphone","earphones","earbud","earbuds","noise","cancelling","canceling","anc","wireless","bluetooth","over-ear","audio","music"];
+const BRANDS={sony:"sony",xm5:"sony","wh-1000xm5":"sony",bose:"bose",quietcomfort:"bose",jbl:"jbl",apple:"apple",airpods:"apple"};
+function searchMatch(q){
+const words=q.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean);
+if(!words.length) return {ids:PRODUCTS.map(p=>p.id),note:""};
+const brands=[...new Set(words.map(w=>BRANDS[w]).filter(Boolean))];
+const cat=words.some(w=>CAT_WORDS.includes(w));
+if(brands.length) return {ids:brands,note:""};
+if(cat){const eb=words.some(w=>/^ear(phone|bud)s?$/.test(w));return {ids:PRODUCTS.map(p=>p.id),note:eb?"This prototype only carries over-ear headphones, so those are shown.":""};}
+return null;
+}
+function doSearch(){ S.query=document.getElementById("q").value.trim()||DEFAULT_Q; S.emptyMsg=false; go("S1"); }
+function homeSearch(){ document.getElementById("q").value=DEFAULT_Q; S.query=DEFAULT_Q; go("S1"); }
+const $=m=>"$"+m.toFixed(2);
+const r2=x=>Math.round(x*100)/100;
+function inStock(pid,store,color){return S.stock[pid][store].includes(color);}
+function totals(sel){
+const p=P(sel.pid); const item=p.price*sel.qty; const plan=sel.plan?p.plan*sel.qty:0;
+const ship=sel.fulfil==="ship"?SHIP[sel.ship].cost:0;
+const rate=sel.fulfil==="pickup"?STORES[sel.store].rate:SHIP_RATE;
+const tax=r2((item+plan+ship)*rate);
+return{item,plan,ship,tax,rate,total:r2(item+plan+ship+tax)};
+}
+function whenText(sel){
+if(sel.fulfil==="pickup") return STORES[sel.store].ready;
+if(S.backorder[sel.pid+"|"+sel.color]) return "Backordered — arrives Thu, Dec 10";
+return SHIP[sel.ship].when;
+}
+function fulfilText(sel){
+return sel.fulfil==="pickup"?`Store pickup · ${STORES[sel.store].name} (${STORES[sel.store].dist})`:`${SHIP[sel.ship].label} to Tempe, AZ 85282`;
+}
+const STATE_NAMES={S1:"S1 · Search results",S2:"S2 · Product details",S3:"S3 · Cart (item added)",S4:"S4 · Cart – editing options",S5:"S5 · Checkout – contact & payment",S6:"S6 · Review order",S7:"S7 · Review – item became unavailable",S8:"S8 · Order confirmation"};
+function go(st){
+S.state=st; render();
+document.getElementById("stateTag").textContent=STATE_NAMES[st]+(st==="S6"&&S.notice?" (updated)":"");
+window.scrollTo(0,0);
+document.getElementById("app").focus({preventScroll:true});
+}
+function openCart(){ if(S.cart){S.notice=null;go("S3");} else {S.emptyMsg=true;go("S1");} }
+const PHOTO_STATUS={};
+const slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+function photoCandidates(pid,color){
+const base=`images/${pid}.jpg`;
+return (color==="Black"?[base]:[`images/${pid}-${slug(color)}.jpg`,base]).filter(x=>PHOTO_STATUS[x]!=="fail");
+}
+function photoLoaded(img){
+PHOTO_STATUS[img.getAttribute("src")]="ok";
+const box=img.parentNode; if(box){box.classList.remove("loading");box.classList.add("loaded");}
+}
+function photoFailed(img){
+PHOTO_STATUS[img.getAttribute("src")]="fail";
+const next=(img.dataset.next||"").split("|").filter(x=>x&&PHOTO_STATUS[x]!=="fail");
+if(next.length){ img.dataset.next=next.slice(1).join("|"); img.src=next[0]; return; }
+const box=img.parentNode;
+if(box){ box.classList.remove("loading"); box.innerHTML=phones(img.dataset.color,+img.dataset.size); }
+}
+function productPic(pid,color,size,eager){
+const p=P(pid), list=photoCandidates(pid,color), alt=`${p.short} in ${color}`;
+if(!list.length) return `<span class="pic">${phones(color,size)}</span>`;
+const src=list[0], load=eager?`loading="eager" fetchpriority="high"`:`loading="lazy"`;
+if(PHOTO_STATUS[src]==="ok") return `<span class="pic loaded"><img src="${src}" alt="${alt}" ${load} decoding="async"></span>`;
+return `<span class="pic loading"><img src="${src}" data-next="${list.slice(1).join("|")}" data-color="${color}" data-size="${size}" alt="${alt}" ${load} decoding="async" onload="photoLoaded(this)" onerror="photoFailed(this)"></span>`;
+}
+function probe(src){ return new Promise(res=>{ if(PHOTO_STATUS[src]) return res(PHOTO_STATUS[src]==="ok");
+const i=new Image(); i.onload=()=>{PHOTO_STATUS[src]="ok";res(true);}; i.onerror=()=>{PHOTO_STATUS[src]="fail";res(false);}; i.src=src; }); }
+async function warmPhotos(pid){
+for(const c of P(pid).colors){ for(const src of photoCandidates(pid,c)){ if(await probe(src)) break; } }
+}
+function phones(color,size){
+const c=COLORS[color]||"#555"; const s=size||120;
+return `<svg width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true" style="color:var(--ink)">
+<path d="M22 70 C22 30 98 30 98 70" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>
+<path d="M22 70 C22 30 98 30 98 70" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+<rect x="10" y="62" width="26" height="40" rx="11" fill="${c}" stroke="currentColor" stroke-opacity=".3"/>
+<rect x="84" y="62" width="26" height="40" rx="11" fill="${c}" stroke="currentColor" stroke-opacity=".3"/>
+<rect x="16" y="70" width="8" height="24" rx="4" fill="#ffffff" fill-opacity=".18"/>
+</svg>`;
+}
+function render(){
+document.getElementById("cartCount").textContent=`Cart (${S.cart?S.cart.qty:0})`;
+const v={S1:vResults,S2:vPDP,S3:vCart,S4:vCart,S5:vCheckout,S6:vReview,S7:vReview,S8:vConfirm}[S.state];
+document.getElementById("app").innerHTML=v();
+}
+function vResults(){
+const m=searchMatch(S.query);
+const esc=x=>x.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(!m) return `<h1>No results for “${esc(S.query)}”</h1>
+<div class="card" style="max-width:640px"><p style="margin-top:0">This prototype only includes <b>headphones</b>. Try a search like “headphones”, “noise cancelling”, “Sony” or “Bose”.</p>
+<button class="btn btn-p" onclick="homeSearch()">Show all headphones</button></div>`;
+let list=PRODUCTS.filter(p=>m.ids.includes(p.id)).filter(p=>!S.filters.under300||p.price<300)
+.filter(p=>!S.filters.pickupToday||S.stock[p.id].tempe.length>0);
+const empty=S.emptyMsg?`<div class="banner info">Your cart is empty. Choose a product to get started.</div>`:"";
+S.emptyMsg=false;
+return `${empty}
+<h1>Results for “${esc(S.query)}”</h1>${m.note?`<div class="banner info">${m.note}</div>`:""}
+<div class="chips" role="group" aria-label="Filters">
+<span class="small"><b>Filter:</b></span>
+<button class="chip" aria-pressed="${S.filters.under300}" onclick="S.filters.under300=!S.filters.under300;render()">Under $300</button>
+<button class="chip" aria-pressed="${S.filters.pickupToday}" onclick="S.filters.pickupToday=!S.filters.pickupToday;render()">Pickup today at Tempe Marketplace</button>
+<span class="small muted"><b>${list.length} result${list.length===1?"":"s"}</b> · Store: <b>Tempe Marketplace</b> (2.1 mi)</span>${m.ids.length<PRODUCTS.length?` <button class="btn-l" onclick="homeSearch()">Show all headphones</button>`:""}
+</div>${list.length?"":`<div class="card">No headphones match these filters. <button class="btn-l" onclick="S.filters.under300=false;S.filters.pickupToday=false;render()">Clear filters</button></div>`}
+<div class="grid">${list.map(p=>{
+const t=S.stock[p.id].tempe;
+return `<div class="card pcard">
+<div class="pimg" style="cursor:pointer" onclick="openPDP('${p.id}')">${productPic(p.id,p.colors[0],120)}</div>
+<a class="pname" href="#" style="color:inherit" onclick="event.preventDefault();openPDP('${p.id}')">${p.name}</a>
+<div class="stars">★ ${p.rating} <span class="muted">(${p.reviews.toLocaleString()} reviews)</span></div>
+<div class="price">${$(p.price)}</div>
+<div class="small muted">${p.anc} · ${p.battery}</div>
+<div class="swrow" aria-label="Colors">${p.colors.map(c=>`<span class="mini" title="${c}" style="background:${COLORS[c]}"></span>`).join("")}<span class="small muted" style="margin-left:4px">${p.colors.length} colors</span></div>
+<div class="avail">
+<span><span class="dot ${t.length===p.colors.length?"g":"a"}"></span>Pickup today at Tempe: <b>${t.length} of ${p.colors.length} colors</b></span>
+<span><span class="dot g"></span>Shipping: <b>free</b>, arrives <b>Mon, Dec 7</b></span>
+</div>
+<button class="btn btn-s" onclick="openPDP('${p.id}')">View details &amp; options</button>
+</div>`;}).join("")}</div>`;
+}
+function openPDP(pid){
+warmPhotos(pid);
+const cols=P(pid).colors;
+S.pdp={pid,color:cols.includes("Black")?"Black":cols[0],fulfil:"pickup",store:"tempe",ship:"standard",plan:null,qty:1};
+S.storeOpen=false; go("S2");
+}
+function optionBlock(sel,ctx){
+const p=P(sel.pid);
+const setFn=ctx==="pdp"?"setPdp":"setEdit";
+const sw=p.colors.map(c=>{
+const ok=inStock(p.id,sel.store,c);
+return `<button class="sw" role="radio" aria-checked="${sel.color===c}" onclick="${setFn}('color','${c}')">
+<div class="c" style="background:${COLORS[c]}"></div>${c}
+<span class="st ${ok?"ok":"no"}">${ok?"✓ Pickup "+(sel.store==="mesa"?"tomorrow":"today"):"Ship only here"}</span></button>`;}).join("");
+let pickupBody="", disabled=false;
+if(sel.color && !inStock(p.id,sel.store,sel.color)){
+disabled=true;
+const alt=STORE_ORDER.find(s=>s!==sel.store&&inStock(p.id,s,sel.color));
+pickupBody=`<div class="inline-note">${sel.color} isn’t in stock at ${STORES[sel.store].name}.${alt?` It is at <b>${STORES[alt].name}</b> (${STORES[alt].dist}) — ${STORES[alt].ready.toLowerCase()}. <button class="btn-l" onclick="${setFn}('store','${alt}')">Pick up there instead</button>`:""}</div>`;
+}
+const storeList=S.storeOpen?`<div class="storepick" role="listbox" aria-label="Choose a store">${STORE_ORDER.map(s=>{
+const ok=sel.color?inStock(p.id,s,sel.color):S.stock[p.id][s].length>0;
+return `<button onclick="${setFn}('store','${s}')"><span><b>${STORES[s].name}</b> · ${STORES[s].dist}${s===sel.store?" · current":""}</span><span class="${ok?"st ok":"st no"}">${sel.color?(ok?STORES[s].ready:sel.color+" not here"):STORES[s].ready}</span></button>`;}).join("")}</div>`:"";
+const ship=Object.entries(SHIP).map(([k,o])=>`<button class="ropt" role="radio" aria-checked="${sel.ship===k}" onclick="${setFn}('ship','${k}')" style="margin:0;align-items:center"><span class="radio"></span><span>${o.label} — ${o.when} · <b style="display:inline">${o.cost?"+"+$(o.cost):"Free"}</b></span></button>`).join("");
+return `
+<div class="opt-h">1. Color <span>${sel.color?"Selected: <b>"+sel.color+"</b>":"Choose one"} · availability shown for ${STORES[sel.store].name}</span></div>
+<div class="swatches" role="radiogroup" aria-label="Color">${sw}</div>
+<div class="opt-h">2. How you’ll get it <span>Pickup is free</span></div>
+<div role="radiogroup" aria-label="Fulfillment">
+<button class="ropt" role="radio" aria-checked="${sel.fulfil==="pickup"}" aria-disabled="${disabled}" onclick="${setFn}('fulfil','pickup')"><span class="radio"></span><span><b>Pick up at ${STORES[sel.store].name}</b><span class="small">${STORES[sel.store].dist} · ${sel.color&&disabled?"Not available in "+sel.color:STORES[sel.store].ready} · <b>Free</b></span></span></button>
+<div style="margin:-2px 0 10px 46px"><button class="btn-l" onclick="S.storeOpen=!S.storeOpen;render()">${S.storeOpen?"Hide stores":"Change store"}</button></div>
+${storeList}${pickupBody}
+<button class="ropt" role="radio" aria-checked="${sel.fulfil==="ship"}" onclick="${setFn}('fulfil','ship')"><span class="radio"></span><span><b>Ship to Tempe, AZ 85282</b><span class="small">Free standard (Mon, Dec 7) or expedited (Fri, Dec 4)</span></span></button>
+${sel.fulfil==="ship"?`<div class="sub">${ship}</div>`:""}
+</div>
+<div class="opt-h">3. Protection plan <span>Optional</span></div>
+<div role="radiogroup" aria-label="Protection plan">
+<button class="ropt" role="radio" aria-checked="${sel.plan===false}" onclick="${setFn}('plan',false)"><span class="radio"></span><span><b>No protection plan</b><span class="small">Manufacturer’s 1-year warranty still applies</span></span></button>
+<button class="ropt" role="radio" aria-checked="${sel.plan===true}" onclick="${setFn}('plan',true)"><span class="radio"></span><span><b>2-year protection plan · +${$(p.plan)}</b><span class="small">Covers drops, spills and failures · can be added within 60 days after purchase</span></span></button>
+</div>`;
+}
+function selectionSummary(sel,title){
+const missing=[]; if(!sel.color)missing.push("a color"); if(sel.plan===null)missing.push("a protection plan option");
+const blocked=sel.fulfil==="pickup"&&sel.color&&!inStock(sel.pid,sel.store,sel.color);
+if(blocked) missing.push("a store that has "+sel.color+" (or shipping)");
+const t=totals(sel); const p=P(sel.pid);
+return {missing,html:`<div class="summary" aria-live="polite"><h3>${title}</h3>
+<div class="kv"><span>${p.short}${sel.color?" · "+sel.color:""}</span><span>${$(t.item)}</span></div>
+${sel.plan?`<div class="kv"><span>2-year protection plan</span><span>${$(t.plan)}</span></div>`:""}
+<div class="kv"><span>${sel.fulfil==="pickup"?"Pickup · "+STORES[sel.store].name:SHIP[sel.ship].label}</span><span>${t.ship?$(t.ship):"Free"}</span></div>
+<div class="kv"><span>Estimated tax (${(t.rate*100).toFixed(1)}%)</span><span>${$(t.tax)}</span></div>
+<div class="kv total"><span>Estimated total</span><span>${$(t.total)}</span></div>
+${missing.length?`<div class="small" style="margin-top:8px;color:var(--warn)"><b>To continue, choose ${missing.join(" and ")}.</b></div>`:""}</div>`};
+}
+function setPdp(k,v){
+const s=S.pdp; s[k]=v;
+if(k==="store"){S.storeOpen=false;s.fulfil="pickup";}
+render();
+}
+function vPDP(){
+const s=S.pdp,p=P(s.pid); const sum=selectionSummary(s,"Your selection");
+return `<div class="crumb"><a onclick="go('S1')">← Back to results</a></div>
+<div class="pdp">
+<div><div class="hero">${productPic(p.id,s.color||p.colors[0],260,true)}</div>
+<div class="card" style="margin-top:14px"><h2>Key specs</h2>
+<div class="small"><b>${p.anc}</b> · <b>${p.battery}</b> · ${p.weight} · Bluetooth 5.x · USB-C charging</div></div></div>
+<div>
+<h1 style="margin-bottom:4px">${p.name}</h1>
+<div class="stars">★ ${p.rating} <span class="muted">(${p.reviews.toLocaleString()} reviews)</span></div>
+<div class="price" style="margin:6px 0">${$(p.price)}</div>
+${optionBlock(s,"pdp")}
+${sum.html}
+<button class="btn btn-p" style="width:100%;margin-top:12px" ${sum.missing.length?"disabled":""} onclick="addToCart()">Add to cart</button>
+</div>
+</div>`;
+}
+function addToCart(){
+S.cart={...S.pdp}; S.notice={type:"added"}; go("S3");
+}
+function cartFacts(sel,hl){
+const p=P(sel.pid); hl=hl||{};
+const H=(k,x)=>hl[k]?`<span class="changed">${x}</span>`:x;
+return `<dl class="facts">
+<dt>Color</dt><dd>${H("color",`<span class="tag"><span class="mini" style="background:${COLORS[sel.color]}"></span>${sel.color}</span>`)}</dd>
+<dt>Get it by</dt><dd>${H("fulfil",fulfilText(sel)+" — "+whenText(sel))}</dd>
+<dt>Protection</dt><dd>${H("plan",sel.plan?"2-year plan (+"+$(p.plan)+")":"None")}</dd>
+<dt>Quantity</dt><dd>${sel.qty}</dd></dl>`;
+}
+function orderSummary(sel,btn){
+const t=totals(sel);
+return `<div class="card"><h2>Order summary</h2>
+<div class="kv"><span>Item (${sel.qty})</span><span>${$(t.item)}</span></div>
+${t.plan?`<div class="kv"><span>Protection plan</span><span>${$(t.plan)}</span></div>`:""}
+<div class="kv"><span>${sel.fulfil==="pickup"?"Store pickup":SHIP[sel.ship].label}</span><span>${t.ship?$(t.ship):"Free"}</span></div>
+<div class="kv"><span>Estimated tax (${(t.rate*100).toFixed(1)}%)</span><span>${$(t.tax)}</span></div>
+<div class="kv total"><span>Total</span><span>${$(t.total)}</span></div>
+${btn||""}</div>`;
+}
+function vCart(){
+const c=S.cart; if(!c) return vResults(); const p=P(c.pid);
+let banner="";
+if(S.notice&&S.notice.type==="added") banner=`<div class="banner ok">✓ <span><b>Added to cart:</b> ${p.short} – ${c.color} · ${c.fulfil==="pickup"?"pickup at "+STORES[c.store].name:"shipping"}</span></div>`;
+if(S.notice&&S.notice.type==="edited") banner=`<div class="banner info">✎ <span><b>Cart updated:</b> ${S.notice.text}. Highlighted details changed.</span></div>`;
+const editing=S.state==="S4";
+let body;
+if(editing){
+const e=S.edit; const sum=selectionSummary(e,"After your changes");
+const before=totals(c).total, after=totals(e).total;
+body=`<div class="editbox"><h2>Edit options for this item</h2>
+<div class="small muted">Your other details (contact, payment) are kept. <b>Nothing changes until you save.</b></div>
+${optionBlock(e,"edit")}
+${sum.html}
+${before!==after?`<div class="small" style="margin-top:6px">Total will change: <b>${$(before)} → ${$(after)}</b></div>`:""}
+<div class="actions"><button class="btn btn-p" ${sum.missing.length?"disabled":""} onclick="saveEdit()">Save changes</button><button class="btn btn-s" onclick="cancelEdit()">Cancel</button></div></div>`;
+} else body=`${cartFacts(c,S.notice&&S.notice.hl)}<div class="actions"><button class="btn btn-s" onclick="startEdit()">Edit options</button><button class="btn-l" onclick="S.cart=null;S.notice=null;go('S1')">Remove</button></div>`;
+return `<div class="crumb"><a onclick="go('S1')">← Continue shopping</a></div>${banner}
+<h1>Cart</h1>
+<div class="twocol"><div class="card"><div class="line"><div class="thumb">${productPic(c.pid,editing?S.edit.color||c.color:c.color,90)}</div>
+<div class="grow"><div class="pname">${p.name}</div><div class="price" style="font-size:18px">${$(p.price)}</div>${body}</div></div></div>
+${orderSummary(c,`<button class="btn btn-p" style="width:100%;margin-top:12px" ${editing?"disabled":""} onclick="S.notice=null;S.returnTo=null;go('S5')">Check out</button>${editing?`<div class="small muted" style="margin-top:6px">Save or cancel your edits first.</div>`:""}`)}
+</div>`;
+}
+function startEdit(from){ S.notice=null; S.edit={...S.cart}; S.storeOpen=false; S.returnTo=from||null; go("S4"); }
+function setEdit(k,v){ S.edit[k]=v; if(k==="store"){S.storeOpen=false;S.edit.fulfil="pickup";} render(); }
+function cancelEdit(){ S.edit=null; if(S.returnTo==="S6"){S.returnTo=null;go("S6");} else {S.notice=null;go("S3");} }
+function saveEdit(){
+const a=S.cart,b=S.edit,hl={},parts=[];
+if(a.color!==b.color){hl.color=1;parts.push(`color ${a.color} → ${b.color}`);}
+if(a.fulfil!==b.fulfil||a.store!==b.store||a.ship!==b.ship){hl.fulfil=1;parts.push(b.fulfil==="pickup"?`pickup at ${STORES[b.store].name}`:SHIP[b.ship].label.toLowerCase());}
+if(a.plan!==b.plan){hl.plan=1;parts.push(b.plan?"protection plan added":"protection plan removed");}
+const before=totals(a).total; S.cart={...b}; S.edit=null;
+const after=totals(S.cart).total;
+const text=(parts.length?parts.join("; "):"no changes")+(before!==after?` · total ${$(before)} → ${$(after)}`:"");
+if(S.returnTo==="S6"){S.returnTo=null;S.notice={type:"review",text,hl};go("S6");}
+else{S.notice={type:"edited",text,hl};go("S3");}
+}
+function steps(n){const L=["Cart","Contact & payment","Review","Done"];return `<div class="steps">${L.map((l,i)=>`<span class="${i<n?"done":i===n?"on":""}">${i<n?"✓ ":""}${l}</span>`).join("")}</div>`;}
+function vCheckout(){
+const c=S.contact,e=S.errors,p=P(S.cart.pid);
+const f=(id,label,val,type)=>`<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type||"text"}" value="${val}" aria-invalid="${!!e[id]}" ${e[id]?`aria-describedby="${id}-e"`:""} oninput="S.contact['${id}']=this.value">${e[id]?`<span class="ferr" id="${id}-e">${e[id]}</span>`:""}</div>`;
+return `${steps(1)}<h1>Contact &amp; payment</h1>
+<div class="twocol"><div class="card">
+${Object.keys(e).length?`<div class="banner err">Please fix the highlighted field${Object.keys(e).length>1?"s":""}. Everything else you entered is kept.</div>`:""}
+<h2>Who’s ${S.cart.fulfil==="pickup"?"picking up":"receiving"} the order</h2>
+${f("name","Full name",c.name)}${f("email","Email (for receipt and updates)",c.email,"email")}${f("phone","Mobile phone (we’ll text when it’s ready)",c.phone,"tel")}
+<h2 style="margin-top:8px">Payment</h2>
+<button class="ropt" role="radio" aria-checked="true"><span class="radio"></span><span><b>Sample Card •••• 4242</b><span class="small">Exp 12/29 · John Doe</span></span></button>
+<div class="actions"><button class="btn btn-p" onclick="toReview()">Continue to review</button><button class="btn-l" onclick="go('S3')">Back to cart</button></div>
+</div>
+<div>${orderSummary(S.cart)}<div class="card small" style="margin-top:12px"><b>${p.short}</b> · ${S.cart.color}<br>${fulfilText(S.cart)}<br>${whenText(S.cart)}</div></div></div>`;
+}
+function toReview(){
+const c=S.contact,e={};
+if(!c.name.trim()) e.name="Enter the name of the person picking up.";
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email.trim())) e.email="Enter an email like name@example.com.";
+if(c.phone.replace(/\D/g,"").length!==10) e.phone="Enter a 10-digit phone number.";
+S.errors=e; if(Object.keys(e).length){render();return;}
+S.notice=null; go("S6");
+}
+function vReview(){
+const c=S.cart,p=P(c.pid),t=totals(c);
+const hl=(S.notice&&S.notice.hl)||{};
+let top="";
+if(S.state==="S7") top=recoveryPanel();
+else if(S.notice&&S.notice.type==="review") top=`<div class="banner info">✎ <span><b>Order updated:</b> ${S.notice.text}. Please review the highlighted details, then place your order.</span></div>`;
+const H=(k,x)=>hl[k]?`<span class="changed">${x}</span>`:x;
+const lock=S.state==="S7"||S.checking;
+return `${steps(2)}${top}<h1>Review your order</h1>
+<div class="twocol"><div class="card${S.state==="S7"?" locked":""}">
+<div class="sect"><div class="sect-h"><h3>Item</h3>${lock?"":`<button class="btn-l" onclick="startEdit('S6')">Edit item</button>`}</div>
+<div class="line"><div class="thumb" style="width:80px;height:72px">${productPic(c.pid,c.color,64)}</div><div>
+<b>${p.name}</b><div class="small">Color: <b>${H("color",c.color)}</b> · Qty ${c.qty} · Protection: <b>${H("plan",c.plan?"2-year plan":"None")}</b></div></div></div></div>
+<div class="sect"><div class="sect-h"><h3>${c.fulfil==="pickup"?"Pickup":"Delivery"}</h3>${lock?"":`<button class="btn-l" onclick="startEdit('S6')">Change</button>`}</div>
+<div>${H("fulfil",`<b>${fulfilText(c)}</b><br>${whenText(c)}`)}</div>
+<div class="small muted">${c.fulfil==="pickup"?"Pickup person: "+S.contact.name+" · bring a photo ID":"Ship to: "+S.contact.name+", Tempe, AZ 85282"}</div></div>
+<div class="sect"><div class="sect-h"><h3>Contact &amp; payment</h3>${lock?"":`<button class="btn-l" onclick="go('S5')">Edit</button>`}</div>
+<div class="small"><b>${S.contact.name}</b> · ${S.contact.email} · ${S.contact.phone}<br>Test card •••• 4242 (fictional)</div></div>
+</div>
+<div>${orderSummary(c,`
+<button class="btn btn-p" style="width:100%;margin-top:12px" ${lock?"disabled":""} onclick="placeOrder()">Place order · ${$(t.total)}</button>
+<div class="small muted" style="margin-top:6px">You’ll see a confirmation with your order number. Simulated — no charge.</div>
+${S.checking?`<div class="spinner"><div class="spin"></div>Confirming stock at ${c.fulfil==="pickup"?STORES[c.store].name:"the warehouse"}…</div>`:""}`)}</div>
+</div>`;
+}
+function placeOrder(){
+S.checking=true; render();
+setTimeout(()=>{
+S.checking=false;
+if(!S.recoveryDone){
+const c=S.cart; S.recoveryDone=true;
+if(c.fulfil==="pickup"){ S.stock[c.pid][c.store]=S.stock[c.pid][c.store].filter(x=>x!==c.color); }
+else { S.backorder[c.pid+"|"+c.color]=true; }
+S.recovery={pid:c.pid,color:c.color,fulfil:c.fulfil,store:c.store,before:totals(c).total};
+go("S7"); return;
+}
+const c=S.cart;
+if(c.fulfil==="pickup"&&!inStock(c.pid,c.store,c.color)){
+S.recovery={pid:c.pid,color:c.color,fulfil:c.fulfil,store:c.store,before:totals(c).total};
+go("S7"); return;
+}
+S.order={...c,num:"CN-"+(48217730+Math.floor(Math.random()*90)),t:totals(c),contact:{...S.contact}};
+go("S8");
+},1100);
+}
+function recoveryPanel(){
+const R=S.recovery,p=P(R.pid),c=S.cart;
+const card=(h,lines,btn,fn)=>`<div class="choice"><h4>${h}</h4><div class="small">${lines}</div><button class="btn btn-s" onclick="${fn}">${btn}</button></div>`;
+let choices=[];
+if(R.fulfil==="pickup"){
+const alt=STORE_ORDER.find(s=>s!==R.store&&inStock(R.pid,s,R.color));
+if(alt){const t=totals({...c,store:alt}); choices.push(card(`Same ${R.color} — pick up at ${STORES[alt].name}`,`${STORES[alt].dist} · ${STORES[alt].ready}<br>New total <b>${$(t.total)}</b>${t.total!==R.before?` (was ${$(R.before)}; tax ${(STORES[alt].rate*100).toFixed(1)}%)`:""}`,"Use this store",`recover('store','${alt}')`));}
+const others=S.stock[R.pid][R.store].filter(x=>x!==R.color);
+if(others.length) choices.push(`<div class="choice"><h4>Keep ${STORES[R.store].name} — choose another color</h4><div class="small">${STORES[R.store].ready} · total unchanged (${$(R.before)})</div><div class="swrow" style="gap:8px;flex-wrap:wrap">${others.map(o=>`<button class="btn btn-s" style="padding:7px 10px;font-size:14.5px" onclick="recover('color','${o}')"><span class="mini" style="display:inline-block;vertical-align:middle;background:${COLORS[o]}"></span> ${o}</button>`).join("")}</div></div>`);
+const ts=totals({...c,fulfil:"ship",ship:"expedited"});
+choices.push(card(`Ship ${R.color} to 85282 instead`,`Expedited: arrives Fri, Dec 4 (+$19.99) → total <b>${$(ts.total)}</b><br>Free standard arrives Mon, Dec 7`,"Ship it (expedited)","recover('ship','expedited')"));
+} else {
+const alt=STORE_ORDER.find(s=>inStock(R.pid,s,R.color));
+if(alt){const t=totals({...c,fulfil:"pickup",store:alt}); choices.push(card(`Same ${R.color} — pick up at ${STORES[alt].name}`,`${STORES[alt].dist} · ${STORES[alt].ready} · Free<br>New total <b>${$(t.total)}</b>`,"Pick up instead",`recover('store','${alt}')`));}
+const others=p.colors.filter(x=>x!==R.color);
+choices.push(`<div class="choice"><h4>Keep shipping — choose another color</h4><div class="small">${SHIP[c.ship].when}</div><div class="swrow" style="gap:8px;flex-wrap:wrap">${others.map(o=>`<button class="btn btn-s" style="padding:7px 10px;font-size:14.5px" onclick="recover('color','${o}')"><span class="mini" style="display:inline-block;vertical-align:middle;background:${COLORS[o]}"></span> ${o}</button>`).join("")}</div></div>`);
+choices.push(card(`Keep ${R.color} on backorder`,`Arrives Thu, Dec 10 · total unchanged (${$(R.before)})`,"Keep backorder","recover('keep')"));
+}
+const what=R.fulfil==="pickup"?`${R.color} just sold out at ${STORES[R.store].name}`:`${R.color} just went on backorder for shipping`;
+return `<div class="alert" role="alert"><h2>⚠ ${what}</h2>
+<div>Another customer bought the last one while you were checking out. <b>Your order has not been placed and nothing has been charged.</b> Choose how you’d like to continue:</div>
+<div class="choices">${choices.join("")}</div>
+<div class="keep">✓ Kept for you: ${p.short}, protection (${c.plan?"2-year plan":"none"}), contact details, and payment. You’ll review the updated order before anything is placed.</div>
+<div style="margin-top:8px"><button class="btn-l" onclick="S.notice=null;startEdit('S6')">See all options for this item</button></div></div>`;
+}
+function recover(kind,val){
+const a={...S.cart},b=S.cart,hl={};let txt;
+if(kind==="store"){b.fulfil="pickup";b.store=val;hl.fulfil=1;txt=`pickup moved to ${STORES[val].name} (${STORES[val].ready.toLowerCase()})`;}
+if(kind==="color"){b.color=val;hl.color=1;txt=`color changed to ${val}`;}
+if(kind==="ship"){b.fulfil="ship";b.ship=val;hl.fulfil=1;txt=`changed to ${SHIP[val].label.toLowerCase()} (${SHIP[val].when.toLowerCase()})`;}
+if(kind==="keep"){hl.fulfil=1;txt=`kept ${b.color} on backorder (arrives Thu, Dec 10)`;}
+const bt=totals(a).total, at=totals(b).total;
+S.notice={type:"review",text:txt+(bt!==at?` · total ${$(S.recovery.before)} → ${$(at)}`:" · total unchanged"),hl};
+go("S6");
+}
+function vConfirm(){
+const o=S.order,p=P(o.pid),pick=o.fulfil==="pickup";
+const steps4=pick?["Order placed","Being prepared","Ready for pickup","Picked up"]:["Order placed","Preparing to ship","Shipped","Delivered"];
+return `${steps(3)}<div class="card">
+<div class="confhead"><div class="bigcheck">✓</div><div><h1 style="margin:0">Your order is placed</h1>
+<div>Order <b>#${o.num}</b> · confirmation sent to <b>${o.contact.email}</b></div></div></div>
+<div class="timeline">${steps4.map((s,i)=>`<div class="tl ${i===0?"done":i===1?"now":""}"><i>${i===0?"✓":i+1}</i>${s}${i===1?"<br><span class='small'>now</span>":""}</div>`).join("")}</div>
+<div class="banner info" style="margin-top:10px">${pick?`<b>Not ready yet.</b>&nbsp;We’ll text ${o.contact.phone} when it’s ready — ${STORES[o.store].ready.replace("Ready ","").toLowerCase()}. Don’t go to the store before that message.`:`<b>Not shipped yet.</b>&nbsp;We’ll email tracking when it ships · ${whenText(o)}.`}</div>
+<div class="row" style="margin-top:14px">
+<div class="grow"><h2>What you ordered</h2><div class="line"><div class="thumb" style="width:80px;height:72px">${productPic(o.pid,o.color,64)}</div><div><b>${p.name}</b><div class="small">Color: <b>${o.color}</b> · Qty ${o.qty} · Protection: <b>${o.plan?"2-year plan":"None"}</b></div></div></div></div>
+<div class="grow"><h2>${pick?"Pickup":"Delivery"}</h2><div><b>${fulfilText(o)}</b><br>${whenText(o)}<br><span class="small muted">${pick?"Pickup person: "+o.contact.name+" · bring photo ID and order number":"To: "+o.contact.name+", Tempe, AZ 85282"}</span></div></div>
+<div style="width:300px">${orderSummary(o)}<div class="small muted" style="margin-top:6px">Charged to test card •••• 4242 (simulated)</div></div>
+</div>
+<div class="actions"><span class="small muted">Cancel or change pickup person: available from Order Status until the order is ready (not simulated).</span></div>
+<div class="actions"><button class="btn btn-s" onclick="reset()">Start a new session (reset)</button></div>
+</div>`;
+}
+document.getElementById("resetBtn").onclick=reset;
+function syncThemeBtn(){
+const light=document.documentElement.getAttribute("data-theme")==="light";
+const b=document.getElementById("themeBtn");
+b.textContent=light?"☾ Dark mode":"☀ Light mode";
+b.setAttribute("aria-pressed",String(light));
+}
+document.getElementById("themeBtn").onclick=()=>{
+const next=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";
+document.documentElement.setAttribute("data-theme",next);
+try{localStorage.setItem("proto-theme",next);}catch(e){}
+syncThemeBtn();
+};
+syncThemeBtn();
+document.getElementById("tagToggle").onchange=e=>document.body.classList.toggle("hide-tags",!e.target.checked);
+reset();
+</script>
+</body>
+</html>
