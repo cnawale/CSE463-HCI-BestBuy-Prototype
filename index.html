@@ -575,7 +575,7 @@ function placeOrder(){
 S.checking=true; render();
 setTimeout(()=>{
 S.checking=false;
-if(!S.recoveryDone){
+if(!S.recoveryDone&&S.cart.pid!=="jbl"){
 const c=S.cart; S.recoveryDone=true;
 if(c.fulfil==="pickup"){ S.stock[c.pid][c.store]=S.stock[c.pid][c.store].filter(x=>x!==c.color); }
 else { S.backorder[c.pid+"|"+c.color]=true; }
