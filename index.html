@@ -239,12 +239,21 @@ const PRODUCTS=[
 ];
 const STORES={
 tempe:{name:"Tempe Marketplace",dist:"2.1 mi",ready:"Ready today by 6 pm",rate:0.081},
-mesa:{name:"Mesa Riverview",dist:"5.6 mi",ready:"Ready tomorrow (Thu) by noon",rate:0.083},
+mesa:{name:"Mesa Riverview",dist:"5.6 mi",ready:`Ready tomorrow (${getFutureDate(1)}) by noon`,rate:0.083},
 chandler:{name:"Chandler Fashion Center",dist:"8.4 mi",ready:"Ready today by 7 pm",rate:0.078}
 };
 const STORE_ORDER=["tempe","mesa","chandler"];
-const SHIP={standard:{label:"Standard shipping",when:"Arrives Mon, Dec 7",cost:0},expedited:{label:"Expedited shipping",when:"Arrives Fri, Dec 4",cost:19.99}};
+const SHIP={standard:{label:"Standard shipping",when:`Arrives ${getFutureDate(9)}`,cost:0},expedited:{label:"Expedited shipping",when:`Arrives ${getFutureDate(6)}`,cost:19.99}};
 const SHIP_RATE=0.081;
+function getFutureDate(daysToAdd) {
+  const date = new Date();
+  date.setDate(date.getDate() + daysToAdd);
+  return date.toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric'
+  });
+}
 function freshStock(){return{
 sony:{tempe:["Black","Midnight Blue","Silver"],mesa:["Black"],chandler:["Black","Midnight Blue","Silver","Smoky Pink"]},
 bose:{tempe:["Black","Moonlight Grey"],mesa:["Black","Cypress Green"],chandler:["Black","Moonlight Grey","Cypress Green"]},
@@ -286,7 +295,7 @@ return{item,plan,ship,tax,rate,total:r2(item+plan+ship+tax)};
 }
 function whenText(sel){
 if(sel.fulfil==="pickup") return STORES[sel.store].ready;
-if(S.backorder[sel.pid+"|"+sel.color]) return "Backordered — arrives Thu, Dec 10";
+if(S.backorder[sel.pid+"|"+sel.color]) return `Backordered — arrives ${getFutureDate(12)}`;
 return SHIP[sel.ship].when;
 }
 function fulfilText(sel){
@@ -373,7 +382,7 @@ return `<div class="card pcard">
 <div class="swrow" aria-label="Colors">${p.colors.map(c=>`<span class="mini" title="${c}" style="background:${COLORS[c]}"></span>`).join("")}<span class="small muted" style="margin-left:4px">${p.colors.length} colors</span></div>
 <div class="avail">
 <span><span class="dot ${t.length===p.colors.length?"g":"a"}"></span>Pickup today at Tempe: <b>${t.length} of ${p.colors.length} colors</b></span>
-<span><span class="dot g"></span>Shipping: <b>free</b>, arrives <b>Mon, Dec 7</b></span>
+<span><span class="dot g"></span>Shipping: <b>free</b>, arrives <b>${getFutureDate(9)}</b></span>
 </div>
 <button class="btn btn-s" onclick="openPDP('${p.id}')">View details &amp; options</button>
 </div>`;}).join("")}</div>`;
@@ -410,7 +419,7 @@ return `
 <button class="ropt" role="radio" aria-checked="${sel.fulfil==="pickup"}" aria-disabled="${disabled}" onclick="${setFn}('fulfil','pickup')"><span class="radio"></span><span><b>Pick up at ${STORES[sel.store].name}</b><span class="small">${STORES[sel.store].dist} · ${sel.color&&disabled?"Not available in "+sel.color:STORES[sel.store].ready} · <b>Free</b></span></span></button>
 <div style="margin:-2px 0 10px 46px"><button class="btn-l" onclick="S.storeOpen=!S.storeOpen;render()">${S.storeOpen?"Hide stores":"Change store"}</button></div>
 ${storeList}${pickupBody}
-<button class="ropt" role="radio" aria-checked="${sel.fulfil==="ship"}" onclick="${setFn}('fulfil','ship')"><span class="radio"></span><span><b>Ship to Tempe, AZ 85282</b><span class="small">Free standard (Mon, Dec 7) or expedited (Fri, Dec 4)</span></span></button>
+<button class="ropt" role="radio" aria-checked="${sel.fulfil==="ship"}" onclick="${setFn}('fulfil','ship')"><span class="radio"></span><span><b>Ship to Tempe, AZ 85282</b><span class="small">Free standard (${getFutureDate(9)}) or expedited (${getFutureDate(6)})</span></span></button>
 ${sel.fulfil==="ship"?`<div class="sub">${ship}</div>`:""}
 </div>
 <div class="opt-h">3. Protection plan <span>Optional</span></div>
@@ -592,13 +601,13 @@ if(alt){const t=totals({...c,store:alt}); choices.push(card(`Same ${R.color} —
 const others=S.stock[R.pid][R.store].filter(x=>x!==R.color);
 if(others.length) choices.push(`<div class="choice"><h4>Keep ${STORES[R.store].name} — choose another color</h4><div class="small">${STORES[R.store].ready} · total unchanged (${$(R.before)})</div><div class="swrow" style="gap:8px;flex-wrap:wrap">${others.map(o=>`<button class="btn btn-s" style="padding:7px 10px;font-size:14.5px" onclick="recover('color','${o}')"><span class="mini" style="display:inline-block;vertical-align:middle;background:${COLORS[o]}"></span> ${o}</button>`).join("")}</div></div>`);
 const ts=totals({...c,fulfil:"ship",ship:"expedited"});
-choices.push(card(`Ship ${R.color} to 85282 instead`,`Expedited: arrives Fri, Dec 4 (+$19.99) → total <b>${$(ts.total)}</b><br>Free standard arrives Mon, Dec 7`,"Ship it (expedited)","recover('ship','expedited')"));
+choices.push(card(`Ship ${R.color} to 85282 instead`,`Expedited: arrives ${getFutureDate(6)} (+$19.99) → total <b>${$(ts.total)}</b><br>Free standard arrives ${getFutureDate(9)}`,"Ship it (expedited)","recover('ship','expedited')"));
 } else {
 const alt=STORE_ORDER.find(s=>inStock(R.pid,s,R.color));
 if(alt){const t=totals({...c,fulfil:"pickup",store:alt}); choices.push(card(`Same ${R.color} — pick up at ${STORES[alt].name}`,`${STORES[alt].dist} · ${STORES[alt].ready} · Free<br>New total <b>${$(t.total)}</b>`,"Pick up instead",`recover('store','${alt}')`));}
 const others=p.colors.filter(x=>x!==R.color);
 choices.push(`<div class="choice"><h4>Keep shipping — choose another color</h4><div class="small">${SHIP[c.ship].when}</div><div class="swrow" style="gap:8px;flex-wrap:wrap">${others.map(o=>`<button class="btn btn-s" style="padding:7px 10px;font-size:14.5px" onclick="recover('color','${o}')"><span class="mini" style="display:inline-block;vertical-align:middle;background:${COLORS[o]}"></span> ${o}</button>`).join("")}</div></div>`);
-choices.push(card(`Keep ${R.color} on backorder`,`Arrives Thu, Dec 10 · total unchanged (${$(R.before)})`,"Keep backorder","recover('keep')"));
+choices.push(card(`Keep ${R.color} on backorder`,`Arrives ${getFutureDate(12)} · total unchanged (${$(R.before)})`,"Keep backorder","recover('keep')"));
 }
 const what=R.fulfil==="pickup"?`${R.color} just sold out at ${STORES[R.store].name}`:`${R.color} just went on backorder for shipping`;
 return `<div class="alert" role="alert"><h2>⚠ ${what}</h2>
@@ -612,7 +621,7 @@ const a={...S.cart},b=S.cart,hl={};let txt;
 if(kind==="store"){b.fulfil="pickup";b.store=val;hl.fulfil=1;txt=`pickup moved to ${STORES[val].name} (${STORES[val].ready.toLowerCase()})`;}
 if(kind==="color"){b.color=val;hl.color=1;txt=`color changed to ${val}`;}
 if(kind==="ship"){b.fulfil="ship";b.ship=val;hl.fulfil=1;txt=`changed to ${SHIP[val].label.toLowerCase()} (${SHIP[val].when.toLowerCase()})`;}
-if(kind==="keep"){hl.fulfil=1;txt=`kept ${b.color} on backorder (arrives Thu, Dec 10)`;}
+if(kind==="keep"){hl.fulfil=1;txt=`kept ${b.color} on backorder (arrives ${getFutureDate(12)})`;}
 const bt=totals(a).total, at=totals(b).total;
 S.notice={type:"review",text:txt+(bt!==at?` · total ${$(S.recovery.before)} → ${$(at)}`:" · total unchanged"),hl};
 go("S6");
